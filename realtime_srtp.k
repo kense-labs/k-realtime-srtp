@@ -1,6 +1,6 @@
 namespace realtime_srtp;
 import std;
-import .internal.core;
+import .internal.realtime_srtp_core;
 
 struct SrtpContext {
     key:         u64 = 0x55aa112233445566,
@@ -29,7 +29,7 @@ fn srtp_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn compute_tag(key: u64, pkt_index: i64, payload: const u8[:]) -> u64 {
-    return core::srtp_mac(key, pkt_index, payload);
+    return realtime_srtp_core::srtp_mac(key, pkt_index, payload);
 }
 
 fn unprotect_packet(
@@ -41,7 +41,7 @@ fn unprotect_packet(
     if pkt_index < 0 {
         return UnprotectResult { ok: false, rc: 1, highest_idx: st.highest_idx, .. };
     }
-    if core::srtp_mac(st.key, pkt_index, payload) != auth_tag {
+    if realtime_srtp_core::srtp_mac(st.key, pkt_index, payload) != auth_tag {
         return UnprotectResult { ok: false, rc: 2, highest_idx: st.highest_idx, .. };
     }
     if st.highest_idx < 0 {

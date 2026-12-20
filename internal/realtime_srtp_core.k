@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_srtp_core;
 import std;
 
 fn srtp_mac(key: u64, pkt_index: i64, payload: const u8[:]) -> u64 {
