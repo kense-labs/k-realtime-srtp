@@ -16,11 +16,11 @@ struct UnprotectResult {
     highest_idx: i64  = -1,
 }
 
-fn new_context(key: u64) -> SrtpContext {
+inline fn new_context(key: u64) -> SrtpContext {
     return SrtpContext { key: key, highest_idx: -1, replay_mask: 0, accepted: 0 };
 }
 
-fn srtp_diagnostic(rc: i64) -> const u8[:] {
+inline fn srtp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_packet_index"; }
     if rc == 2 { return "srtp_auth_tag_failed"; }
@@ -28,11 +28,11 @@ fn srtp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_srtp_error";
 }
 
-fn compute_tag(key: u64, pkt_index: i64, payload: const u8[:]) -> u64 {
+inline fn compute_tag(key: u64, pkt_index: i64, payload: const u8[:]) -> u64 {
     return realtime_srtp_core::srtp_mac(key, pkt_index, payload);
 }
 
-fn unprotect_packet(
+inline fn unprotect_packet(
     st:        SrtpContext&,
     pkt_index: i64,
     payload:   const u8[:],
